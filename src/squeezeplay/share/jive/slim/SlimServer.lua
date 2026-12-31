@@ -1316,8 +1316,8 @@ function isMoreRecent(self, new, old)
 	local oldVer = string.split("%.", old)
 
 	for i,v in ipairs(newVer) do
-		if oldVer[i] and tonumber(v) > tonumber(oldVer[i]) then
-			return true
+		if oldVer[i] and tonumber(v) ~= tonumber(oldVer[i]) then
+			return tonumber(v) > tonumber(oldVer[i])
 		end
 	end
 
